@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counsellor Kirti Ahuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --panel-soft: #f7f9fc;
+      --panel-alt: #eef4fb;
+      --border: #d6e0ea;
+      --text: #17212b;
+      --muted: #465667;
+      --accent: #0f6b7a;
+      --accent-2: #1f8a5b;
+      --shadow: 0 8px 30px rgba(23, 33, 43, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Work Sans', sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      line-height: 1.65;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #6bd3df); box-shadow: var(--shadow); }
+    .brand h1 { font-family: 'Playfair Display', serif; font-size: 18px; line-height: 1.1; }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .links { display: flex; gap: 18px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+    .links a:hover { color: var(--accent); }
+    .hero { padding: 56px 0 40px; }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 6vw, 64px); line-height: 1; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 18px; margin-bottom: 22px; max-width: 60ch; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .btn { padding: 12px 18px; border-radius: 999px; font-weight: 700; border: 1px solid var(--border); background: var(--panel); box-shadow: var(--shadow); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn.primary:hover { background: #0b5663; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 14px; }
+    .image-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); background: var(--panel); }
+    .image-card img { width: 100%; }
+    .image-note { padding: 12px 16px; font-size: 13px; color: var(--muted); background: var(--panel-soft); border-top: 1px solid var(--border); }
+    section { padding: 24px 0 0; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 34px; margin-bottom: 10px; }
+    .section-desc { color: var(--muted); max-width: 70ch; margin-bottom: 20px; font-size: 17px; }
+    .grid-3 { display: grid; gap: 16px; }
+    @media (min-width: 860px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 10px; }
+    .card p { color: var(--text); font-size: 15px; }
+    .pill { display: inline-flex; padding: 8px 12px; border-radius: 999px; background: var(--panel-alt); color: var(--accent); font-weight: 700; font-size: 13px; margin-top: 12px; }
+    .two-col { display: grid; gap: 22px; }
+    @media (min-width: 860px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    .list { list-style: none; display: grid; gap: 10px; }
+    .list li { padding-left: 18px; position: relative; color: var(--text); }
+    .list li::before { content: '•'; position: absolute; left: 0; color: var(--accent-2); font-weight: 900; }
+    .timeline { border-left: 2px solid var(--border); padding-left: 18px; display: grid; gap: 18px; }
+    .time-item { position: relative; }
+    .time-item::before { content: ''; position: absolute; left: -27px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(15,107,122,.12); }
+    .time-meta { color: var(--muted); font-size: 13px; margin-bottom: 4px; padding-left: 8px; }
+    .time-title { font-weight: 800; font-size: 16px; margin-bottom: 4px; padding-left: 8px; }
+    .time-body { color: var(--text); font-size: 15px; padding-left: 8px; }
+    .contact-grid { display: grid; gap: 20px; }
+    @media (min-width: 860px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-list { display: grid; gap: 8px; list-style: none; }
+    .contact-list li { color: var(--text); font-weight: 600; }
+    form { display: grid; gap: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    label { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    input, textarea { width: 100%; border: 1px solid #bfd0dd; border-radius: 12px; padding: 12px 14px; background: #fff; color: var(--text); font: inherit; }
+    textarea { min-height: 140px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #6b7a88; opacity: 1; }
+    footer { margin-top: 28px; padding: 18px 0 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>Counsellor Kirti Ahuja</h1>
+          <p>Emotional wellness & academic support</p>
+        </div>
+      </div>
+      <nav class="links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Online & in-person counselling</div>
+          <h2>Support for stress, anxiety, and life transitions.</h2>
+          <p class="lead">Certified mental health professional with experience in school counselling, tele-counselling and academic support. Sessions are warm, confidential and practical, with support available in Punjabi, Hindi and English.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Book a session</a>
+            <a class="btn" href="#services">View services</a>
+          </div>
+          <div class="meta">
+            <span>Confidential sessions</span>
+            <span>Students · Parents · Adults</span>
+            <span>India & abroad</span>
+          </div>
+        </div>
+        <div class="image-card">
+          <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/04cd649f-ba25-4755-8e09-05a9e84838a8.png" alt="Counselling and emotional wellness illustration" loading="lazy" />
+          <div class="image-note">A calm, modern counselling space with high contrast and readable text.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">About</div>
+        <p class="section-desc">Kirti Ahuja offers counselling support for individuals who want a safe, structured and empathetic space to talk. Her approach is practical, supportive and grounded in psychology and real-world counselling experience.</p>
+        <div class="grid-3">
+          <div class="card"><h3>Who I support</h3><p>Students, parents and adults dealing with stress, anxiety, academic pressure, relationship concerns, self-esteem issues or life changes.</p><span class="pill">Students · Parents · Adults</span></div>
+          <div class="card"><h3>How I work</h3><p>I create a non-judgemental space, listen carefully and use simple tools and reflections that can help you feel more steady and clear.</p><span class="pill">Warm & structured</span></div>
+          <div class="card"><h3>Languages</h3><p>Punjabi, Hindi and English for online or in-person counselling, depending on availability and preference.</p><span class="pill">Punjabi · Hindi · English</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container two-col">
+        <div>
+          <div class="section-title">Services</div>
+          <p class="section-desc">These are some common areas where counselling can help. Each session is tailored to the person and the situation.</p>
+          <ul class="list">
+            <li>Stress, anxiety and feeling emotionally overwhelmed.</li>
+            <li>Academic pressure, exams and motivation.</li>
+            <li>Self-esteem, confidence and emotional balance.</li>
+            <li>Family concerns, communication and relationship support.</li>
+            <li>Career confusion and school/college adjustment.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="section-title">What to expect</div>
+          <ul class="list">
+            <li>A first conversation to understand concerns and goals.</li>
+            <li>Clear focus on what you want to improve.</li>
+            <li>Confidential and respectful sessions.</li>
+            <li>Practical reflections and coping tools when useful.</li>
+            <li>Online sessions for accessibility and convenience.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-title">A calm space</div>
+        <p class="section-desc">A counselling page feels more welcoming when the visuals are simple, bright and easy to read.</p>
+        <div class="grid-3">
+          <div class="card"><img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/77effb61-ca37-421c-91a1-4298802c946b.png" alt="Journal and tea illustration" loading="lazy" /><p>Reflection and journaling can support progress between sessions.</p></div>
+          <div class="card"><img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/ad7ffaa0-b452-41c9-b64d-4a697b2ef344.png" alt="Counselling room corner illustration" loading="lazy" /><p>A quiet, simple space helps people feel safe and heard.</p></div>
+          <div class="card"><img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/04cd649f-ba25-4755-8e09-05a9e84838a8.png" alt="Counselling illustration" loading="lazy" /><p>Clear visual design with strong contrast improves readability.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-title">Experience & education</div>
+        <p class="section-desc">A summary of counselling work and academic background.</p>
+        <div class="timeline">
+          <div class="time-item"><div class="time-meta">Dec 2024 – Present · Scotland</div><div class="time-title">Research Intern · Connecting Hands Ltd</div><div class="time-body">Research related to mental health and wellbeing while studying at the University of Stirling.</div></div>
+          <div class="time-item"><div class="time-meta">Jan 2018 – Jan 2024 · India</div><div class="time-title">School Counsellor · Army Public School-2 & Greenway Modern School</div><div class="time-body">Academic, emotional and social support for students and parents, with career guidance and workshops.</div></div>
+          <div class="time-item"><div class="time-meta">2020 – 2022 · India</div><div class="time-title">Tele-counsellor · Holistic Happiness</div><div class="time-body">Online counselling during the pandemic, supporting stress and anxiety management.</div></div>
+          <div class="time-item"><div class="time-meta">2024 – 2025 · University of Stirling</div><div class="time-title">MSc Psychology</div><div class="time-body">Current master’s study focused on psychological research and emotional wellbeing.</div></div>
+          <div class="time-item"><div class="time-meta">2017 – 2018 · Kurukshetra University</div><div class="time-title">PG Diploma – Counselling, Psychotherapy & Rehabilitation</div><div class="time-body">Advanced training in counselling and psychotherapy skills.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-title">Contact</div>
+          <p class="section-desc">For appointments or questions, send a message using the form or contact directly through email or LinkedIn.</p>
+          <ul class="contact-list">
+            <li>kirtiahuja267@gmail.com</li>
+            <li>LinkedIn: counsellor-kirti-ahuja-a18931275</li>
+            <li>Based in Stirling, Scotland · Supporting clients in India & abroad</li>
+          </ul>
+        </div>
+        <form action="https://formspree.io/f/mwvakvjd" method="POST">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="_replyto" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what support you need" required></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="New counselling enquiry from website" />
+          <button class="btn primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; <span id="year"></span> Counsellor Kirti Ahuja.</div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
